@@ -73,8 +73,7 @@ function EntranceImage({
 export function HeroScene() {
   const hero = useRef<HTMLElement>(null);
   const mainFrame = useRef<HTMLDivElement>(null);
-  const topFrame = useRef<HTMLDivElement>(null);
-  const bottomFrame = useRef<HTMLDivElement>(null);
+  const sideFrame = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
     target: hero,
@@ -103,8 +102,7 @@ export function HeroScene() {
 
       [
         { target: mainFrame.current, yPercent: -21 },
-        { target: topFrame.current, yPercent: -13 },
-        { target: bottomFrame.current, yPercent: 18 },
+        { target: sideFrame.current, yPercent: -6 },
       ].forEach(({ target, yPercent }) => {
         if (!target) return;
         gsap.to(target, { yPercent, ease: "none", scrollTrigger: { ...scrollRange } });
@@ -131,22 +129,14 @@ export function HeroScene() {
             sizes="(max-width: 700px) 62vw, 32vw"
           />
         </div>
-        <div ref={topFrame} className="hero-gallery-side-top">
+        <div ref={sideFrame} className="hero-gallery-side">
+          {/* The portrait crop scales the landscape source to the frame's height. */}
           <EntranceImage
             src="/images/hero-bag.jpg"
             alt="Tasche aus recycelten Materialien"
             delay={0.34}
             reduceMotion={reduceMotion}
-            sizes="(max-width: 700px) 30vw, 15vw"
-          />
-        </div>
-        <div ref={bottomFrame} className="hero-gallery-side-bottom">
-          <EntranceImage
-            src="/images/hero-display.jpg"
-            alt="Taschen und Accessoires im Laden"
-            delay={0.48}
-            reduceMotion={reduceMotion}
-            sizes="(max-width: 700px) 30vw, 15vw"
+            sizes="(max-width: 700px) 680px, 810px"
           />
         </div>
       </div>

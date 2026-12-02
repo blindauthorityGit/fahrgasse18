@@ -85,20 +85,12 @@ export function AboutPage() {
         whileInView={reduceMotion ? undefined : "visible"}
         viewport={{ once: true, amount: 0.2, margin: "0px 0px -4% 0px" }}
       >
-        <motion.div className="about-page-gallery-photo about-page-gallery-exterior" variants={photoReveal}>
+        <motion.div className="about-page-gallery-photo" variants={photoReveal}>
           <Image
             src="/images/ueber-uns-aussen.jpg"
             alt="Außenansicht der FAHRGASSE 18 mit dem Ladenschild"
             fill
-            sizes="(max-width: 760px) 100vw, 50vw"
-          />
-        </motion.div>
-        <motion.div className="about-page-gallery-photo about-page-gallery-inside" variants={photoReveal}>
-          <Image
-            src="/images/ueber-uns-einblick.jpg"
-            alt="Einblick in den Laden während einer Begegnung mit Kundinnen und Kunden"
-            fill
-            sizes="(max-width: 760px) 100vw, 50vw"
+            sizes="(max-width: 1296px) 100vw, 1232px"
           />
         </motion.div>
       </motion.div>

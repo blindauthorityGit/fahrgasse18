@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { AssortmentHeroCopy } from "./assortment-hero-copy";
 
 const stories = [
   {
@@ -45,7 +46,8 @@ const stories = [
     alt: "Illustration einer dampfenden Tasse Kaffee mit Schokolade und Gewürzen",
     fit: "contain",
     paragraphs: [
-      "Bei uns findest du verschiedene Kaffeespezialitäten. In unserer Espressobar servieren wir einen Espresso mit Noten von Zartbitterschokolade und milder Säure.",
+      "Der Kaffee ist fair gehandelt und stammt aus den besten Anbaugebieten der Welt. Wir haben diverse Spezialitäten in Bioqualität im Sortiment.",
+      "In unserer Espressobar verarbeiten wir den Barista Bio Espresso, der sich durch seinen ausgeprägten Geschmack nach Zartbitterschokolade und einen geringen Säureanteil auszeichnet.",
     ],
   },
   {
@@ -113,7 +115,7 @@ export function SchmeckenPage() {
             sizes="(max-width: 760px) 42vw, 480px"
           />
         </motion.div>
-        <motion.h1 id="schmecken-title" variants={reveal}>Schmecken</motion.h1>
+        <AssortmentHeroCopy titleId="schmecken-title" variants={reveal}>Schmecken</AssortmentHeroCopy>
       </motion.section>
 
       <div className="seeing-products">

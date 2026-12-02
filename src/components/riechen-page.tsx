@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { AssortmentHeroCopy } from "./assortment-hero-copy";
 
 const stories = [
   {
@@ -10,7 +11,6 @@ const stories = [
     alt: "Seifendose und Pflegeprodukte von Hopery",
     paragraphs: [
       "HOPERY blickt auf eine 30-jährige Familientradition im Bereich Kosmetik zurück. Bei uns findest du Pflegeprodukte und passende Seifendosen aus Bambus und Mais.",
-      "Laut Hersteller gehen mit jedem verkauften HOPERY Produkt 20 Cent an Orangutan Outreach.",
     ],
   },
   {
@@ -19,7 +19,7 @@ const stories = [
     alt: "Handgemachte Dusch- und Haarseifen von Kleine Auszeit",
     paragraphs: [
       "Die Dusch- und Haarseifen von Kleine Auszeit entstehen in der Manufaktur von Nicole Hensel.",
-      "Dazu gibt es eine Deocreme auf Natronbasis – handgemachte Pflege für eine kleine Auszeit im Alltag.",
+      "Sehr beliebt ist auch die Deocreme auf Natronbasis.",
     ],
   },
   {
@@ -28,7 +28,7 @@ const stories = [
     alt: "Illustration von Seife, Pflegeöl und Kräutern",
     fit: "contain",
     paragraphs: [
-      "Bei puremetics findest du Dusch-Fluffs und kosmetische Öle. Besonders beliebt sind bei uns die 3in1 Dusch-Fluffs.",
+      "Die Mission von puremetics ist es, hochwertige, plastikfreie und vegane Kosmetikprodukte zu schaffen. Bei uns besonders beliebt sind die 3in1 Dusch-Fluffs und die kosmetischen Öle.",
     ],
   },
 ];
@@ -79,7 +79,7 @@ export function RiechenPage() {
             sizes="(max-width: 760px) 42vw, 480px"
           />
         </motion.div>
-        <motion.h1 id="riechen-title" variants={reveal}>Riechen</motion.h1>
+        <AssortmentHeroCopy titleId="riechen-title" variants={reveal}>Riechen</AssortmentHeroCopy>
       </motion.section>
 
       <div className="seeing-products seeing-band-sand riechen-products">

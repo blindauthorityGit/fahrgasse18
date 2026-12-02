@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { AssortmentHeroCopy } from "./assortment-hero-copy";
 
 type ProductStory = {
   name: string;
@@ -45,8 +46,7 @@ const stories: ProductStory[] = [
   {
     name: "Redoggo",
     paragraphs: [
-      "Redoggo macht Spielzeug und Accessoires für Hunde. Die Spielzeuge entstehen aus wiederverwendeten Materialien aus der Automobilindustrie, darunter Airbags und Sicherheitsgurte.",
-      "Die ungewöhnlichen Materialien machen jedes Stück zu einem besonderen Begleiter für den Alltag mit Hund.",
+      "Redoggo ist mehr als nur eine Marke für Hundespielzeug und Accessoires. Jedes Produkt wird mit Bedacht entwickelt, um sowohl Hunden als auch der Umwelt gerecht zu werden. Die Spielzeuge bestehen aus upgecycelten Autoteilen wie Airbags und Sitzgurten. Diese robusten, chemisch geprüften Materialien reduzieren Abfall und bieten nachhaltige Lösungen für Hunde.",
     ],
     image: "/images/sortiment-sehen-illustration.png",
     alt: "Illustration für das Sortiment Sehen und Fühlen",
@@ -104,7 +104,7 @@ const stories: ProductStory[] = [
   {
     name: "Got Bag",
     paragraphs: [
-      "GOT BAG stellt Taschen, Rucksäcke und Koffer aus recycelten Materialien her. So werden zum Beispiel für Rucksäcke aus dem Meer gefischte PET-Flaschen verwendet. Das Basismaterial für einige Taschen sind recycelte Fischernetze. Für Koffer und Sonnenbrillen werden ausrangierte Wasserbehälter zu stylischen Produkten verarbeitet.",
+      "GOT BAG stellt Taschen, Rucksäcke und Koffer aus recycelten Materialien her. So werden zum Beispiel für Rucksäcke aus dem Meer gefischte PET-Flaschen verwendet. Das Basismaterial für einige Taschen sind recycelte Fischernetze, und für die Koffer und Sonnenbrillen werden ausrangierte Wasserbehälter zu stylischen Produkten verarbeitet.",
       "Als autorisierter Partner haben wir immer eine Auswahl der neuesten Produkte für euch im Sortiment.",
     ],
     image: "/images/sortiment-gotbag.jpg",
@@ -117,6 +117,7 @@ const bands = [
   { tone: "cream", stories: stories.slice(2, 4) },
   { tone: "sand", stories: stories.slice(4, 6) },
   { tone: "cream", stories: stories.slice(6, 8) },
+  { tone: "sand", stories: stories.slice(8, 10) },
 ];
 
 const revealSequence: Variants = {
@@ -165,9 +166,9 @@ export function SeeingFeelingPage() {
             sizes="(max-width: 760px) 42vw, 480px"
           />
         </motion.div>
-        <motion.h1 id="seeing-title" variants={reveal}>
+        <AssortmentHeroCopy titleId="seeing-title" variants={reveal}>
           Sehen & <span>Fühlen</span>
-        </motion.h1>
+        </AssortmentHeroCopy>
       </motion.section>
 
       <div className="seeing-products">
