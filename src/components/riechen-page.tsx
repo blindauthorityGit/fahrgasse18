@@ -6,11 +6,13 @@ import { AssortmentHeroCopy } from "./assortment-hero-copy";
 
 const stories = [
   {
-    name: "Hopery",
+    name: "HOPERY",
     image: "/images/sortiment-hopery.jpg",
-    alt: "Seifendose und Pflegeprodukte von Hopery",
+    alt: "Seifendose und Pflegeprodukte von HOPERY",
     paragraphs: [
-      "HOPERY blickt auf eine 30-jährige Familientradition im Bereich Kosmetik zurück. Bei uns findest du Pflegeprodukte und passende Seifendosen aus Bambus und Mais.",
+      "HOPERY ist ein Social Business, das auf eine 30-jährige Familientradition in der Naturkosmetik zurückblickt. Für die Pflegeprodukte verwendet HOPERY ausschließlich natürliche Rohstoffe. Die Produkte sind palmölfrei und werden ohne Tierversuche hergestellt.",
+      "Bei uns findest du auch die passende Seifendose aus nachwachsendem Bambus und Mais.",
+      "Pro gekauftem HOPERY-Produkt gehen automatisch 20 Cent als Spende an Orangutan Outreach.",
     ],
   },
   {
@@ -18,8 +20,9 @@ const stories = [
     image: "/images/sortiment-kleine-auszeit.jpg",
     alt: "Handgemachte Dusch- und Haarseifen von Kleine Auszeit",
     paragraphs: [
-      "Die Dusch- und Haarseifen von Kleine Auszeit entstehen in der Manufaktur von Nicole Hensel.",
+      "Nicole Hensel stellt die Dusch- und Haarseifen von Kleine Auszeit in ihrer Manufaktur her. Die Produkte werden komplett plastikfrei hergestellt und verpackt. Sie sind vegan und enthalten weder Palmöl noch Silikone oder Sulfate.",
       "Sehr beliebt ist auch die Deocreme auf Natronbasis.",
+      "Wenn du echte Handarbeit schätzt und wissen möchtest, was in deinen Pflegeprodukten steckt, wirst du hier fündig.",
     ],
   },
   {
