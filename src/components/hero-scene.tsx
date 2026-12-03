@@ -1,5 +1,6 @@
 "use client";
 
+import type { HomeContent, Photo } from "@/sanity/content/types";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from "motion/react";
 import { useRef } from "react";
@@ -19,7 +20,7 @@ const titleLine: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] } },
 };
 
-function HeroCopy({ reduceMotion }: { reduceMotion: boolean }) {
+function HeroCopy({ reduceMotion, content }: { reduceMotion: boolean; content: HomeContent["hero"] }) {
   return (
     <div className="hero-copy">
       <motion.h1
@@ -28,32 +29,29 @@ function HeroCopy({ reduceMotion }: { reduceMotion: boolean }) {
         initial={reduceMotion ? false : "hidden"}
         animate="visible"
       >
-        <motion.span className="hero-title-line" variants={titleLine}>Geschenke</motion.span>
-        <motion.span className="hero-title-line" variants={titleLine}>für alle</motion.span>
-        <motion.span className="hero-title-line hero-title-accent" variants={titleLine}>Sinne.</motion.span>
+        {content.title?.split("\n").map((line, index) => (
+          <motion.span className="hero-title-line" key={index} variants={titleLine}>{line}</motion.span>
+        ))}
+        <motion.span className="hero-title-line hero-title-accent content-lines" variants={titleLine}>{content.accent}</motion.span>
       </motion.h1>
       <motion.p
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
-        Von außergewöhnlichen Taschen und kleinen Lieblingsstücken über
-        duftende Seifen bis zu feinen Genussideen: In der FAHRGASSE 18 gibt es
-        Dinge, die Freude machen – beim Entdecken und beim Verschenken.
+        {content.intro}
       </motion.p>
     </div>
   );
 }
 
 function EntranceImage({
-  src,
-  alt,
+  photo,
   delay,
   reduceMotion,
   sizes,
 }: {
-  src: string;
-  alt: string;
+  photo?: Photo;
   delay: number;
   reduceMotion: boolean;
   sizes: string;
@@ -61,16 +59,17 @@ function EntranceImage({
   return (
     <motion.div
       className="hero-gallery-entry"
+      data-sanity={photo?.edit}
       initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.78, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Image src={src} alt={alt} fill priority sizes={sizes} />
+      {photo?.src && <Image src={photo.src} alt={photo.alt ?? ""} fill priority sizes={sizes} />}
     </motion.div>
   );
 }
 
-export function HeroScene() {
+export function HeroScene({ content }: { content: HomeContent["hero"] }) {
   const hero = useRef<HTMLElement>(null);
   const mainFrame = useRef<HTMLDivElement>(null);
   const sideFrame = useRef<HTMLDivElement>(null);
@@ -117,13 +116,12 @@ export function HeroScene() {
         className="hero-copy-scroll"
         style={reduceMotion ? undefined : { x: copyX, y: copyY, opacity: copyOpacity }}
       >
-        <HeroCopy reduceMotion={reduceMotion} />
+        <HeroCopy reduceMotion={reduceMotion} content={content} />
       </motion.div>
       <div className="hero-gallery" aria-label="Einblicke in den Laden und das Sortiment">
         <div ref={mainFrame} className="hero-gallery-main">
           <EntranceImage
-            src="/images/hero-storefront.jpg"
-            alt="Blumen vor dem Fachwerkhaus der FAHRGASSE 18"
+            photo={content.mainImage}
             delay={0.2}
             reduceMotion={reduceMotion}
             sizes="(max-width: 700px) 62vw, 32vw"
@@ -132,8 +130,7 @@ export function HeroScene() {
         <div ref={sideFrame} className="hero-gallery-side">
           {/* The portrait crop scales the landscape source to the frame's height. */}
           <EntranceImage
-            src="/images/hero-bag.jpg"
-            alt="Tasche aus recycelten Materialien"
+            photo={content.sideImage}
             delay={0.34}
             reduceMotion={reduceMotion}
             sizes="(max-width: 700px) 680px, 810px"

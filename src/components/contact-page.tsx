@@ -1,5 +1,7 @@
 "use client";
 
+import type { ContactContent, StoreContent } from "@/sanity/content/types";
+import { EditorialHeading, OpeningHours, StoreAddress } from "./editorial-content";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 
 const sequence: Variants = {
@@ -22,10 +24,26 @@ const mapReveal: Variants = {
   visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.86, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const mapSrc =
+const defaultMapSrc =
   "https://www.openstreetmap.org/export/embed.html?bbox=8.708%2C49.9965%2C8.719%2C50.0038&layer=mapnik&marker=50.0000492%2C8.7134660";
 
-export function ContactPage() {
+export function ContactPage({
+  content, store, links, hoursLabel, mapEdit,
+}: {
+  content: ContactContent;
+  store: StoreContent;
+  links: { phone: string; email: string };
+  hoursLabel: string;
+  mapEdit?: string;
+}) {
+  const map = content.map;
+  const latitude = map?.latitude ?? 50.0000492;
+  const longitude = map?.longitude ?? 8.713466;
+  const marker = `${latitude.toFixed(7)}%2C${longitude.toFixed(7)}`;
+  const bbox = [longitude - .0055, latitude - .00365, longitude + .0055, latitude + .00365].join("%2C");
+  const mapSrc = latitude === 50.0000492 && longitude === 8.713466
+    ? defaultMapSrc
+    : `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${marker}`;
   const reduceMotion = useReducedMotion() ?? false;
 
   return (
@@ -37,33 +55,25 @@ export function ContactPage() {
       animate={reduceMotion ? undefined : "visible"}
     >
       <motion.div className="contact-page-copy" variants={copySequence}>
-        <motion.h1 id="contact-page-title" variants={reveal}>
-          Wir freuen<br />uns auf<br /><span>deinen<br />Besuch!</span>
+        <motion.h1 id="contact-page-title" className="content-lines" variants={reveal}>
+          <EditorialHeading {...content} />
         </motion.h1>
-        <motion.p className="contact-page-intro" variants={reveal}>
-          Ob du eine bestimmte Geschenkidee suchst oder einfach mal stöbern möchtest:
-          Komm gern in der FAHRGASSE 18 vorbei.
-        </motion.p>
-        <motion.p className="contact-page-location-intro" variants={reveal}>
-          Du findest uns mitten in Dreieichenhain.
-        </motion.p>
+        <motion.p className="contact-page-intro" variants={reveal}>{content.intro}</motion.p>
+        <motion.p className="contact-page-location-intro" variants={reveal}>{content.locationIntro}</motion.p>
         <motion.div className="contact-page-details" variants={reveal}>
-          <address>Fahrgasse 18<br />63303 Dreieich</address>
+          <address><StoreAddress {...store} /></address>
           <div>
-            <a href="tel:+4961039883740">06103 – 988 37 40</a>
-            <a href="mailto:info@fahrgasse18.de">info@fahrgasse18.de</a>
+            <a href={links.phone}>{store.phone}</a>
+            <a href={links.email}>{store.email}</a>
           </div>
         </motion.div>
         <motion.div className="contact-page-hours" variants={reveal}>
-          <strong>Öffnungszeiten:</strong>
-          <dl>
-            <div><dt>Donnerstag–Freitag:</dt><dd>10–13 / 15–18 Uhr</dd></div>
-            <div><dt>Samstag:</dt><dd>10–16 Uhr</dd></div>
-          </dl>
+          <strong>{hoursLabel}</strong>
+          <OpeningHours rows={store.openingHours} />
         </motion.div>
       </motion.div>
 
-      <motion.div className="contact-map-card" variants={mapReveal}>
+      <motion.div className="contact-map-card" variants={mapReveal} data-sanity={mapEdit}>
         <iframe
           className="contact-map-frame"
           src={mapSrc}
@@ -78,17 +88,17 @@ export function ContactPage() {
             <circle cx="32" cy="31" r="11" fill="var(--color-terracotta)" />
           </svg>
           <div className="contact-map-label">
-            <strong>FAHRGASSE 18</strong>
-            <span>63303 Dreieich-Dreieichenhain</span>
+            <strong>{map?.name ?? "FAHRGASSE 18"}</strong>
+            <span>{map?.locality ?? "63303 Dreieich-Dreieichenhain"}</span>
           </div>
         </div>
         <a
           className="contact-map-route"
-          href="https://www.openstreetmap.org/directions?to=50.0000492%2C8.7134660"
+          href={`https://www.openstreetmap.org/directions?to=${marker}`}
           target="_blank"
           rel="noreferrer"
         >
-          Route planen <span aria-hidden="true">↗</span>
+          {map?.routeLabel ?? "Route planen"} <span aria-hidden="true">↗</span>
         </a>
       </motion.div>
     </motion.section>

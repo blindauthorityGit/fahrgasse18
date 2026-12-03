@@ -1,5 +1,7 @@
 "use client";
 
+import type { HomeContent } from "@/sanity/content/types";
+import { EditorialHeading } from "./editorial-content";
 import Link from "next/link";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
 import { useRef } from "react";
@@ -15,7 +17,7 @@ const contentReveal: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.82, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export function AboutTeaser() {
+export function AboutTeaser({ content }: { content: HomeContent["about"] }) {
   const section = useRef<HTMLElement>(null);
   const entered = useInView(section, { once: true, amount: 0.32 });
   const reduceMotion = useReducedMotion() ?? false;
@@ -44,26 +46,12 @@ export function AboutTeaser() {
         aria-hidden="true"
       />
       <motion.div className="about-photo-wrap" variants={contentReveal}>
-        <ParallaxMedia
-          className="about-photo"
-          src="/images/about-street.jpg"
-          alt="Blick durch die historische Fahrgasse in Dreieichenhain"
-        />
+        <ParallaxMedia className="about-photo" photo={content.image} />
       </motion.div>
       <motion.div className="about-copy" variants={contentReveal}>
-        <h2 id="about-title">Nicht alltäglich.<br /><span>Genau deshalb<br />besonders.</span></h2>
-        <p>
-          Im August 2021 hat Anja Spiegel die FAHRGASSE 18 im Herzen von
-          Dreieichenhain eröffnet. Ihre Idee: ein kleiner Laden für brauchbare,
-          außergewöhnliche Geschenke und für Menschen, die gern etwas Besonderes
-          entdecken.
-        </p>
-        <p>
-          Hier geht es nicht um endlose Produktlisten. Es geht um Dinge mit
-          Charakter, um persönliche Begegnungen und darum, Geschenke vor Ort zu
-          sehen, zu fühlen und auszusuchen.
-        </p>
-        <Link className="card-link about-link" href="/ueber-uns">Mehr über uns</Link>
+        <h2 id="about-title" className="content-lines"><EditorialHeading {...content} /></h2>
+        {content.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        <Link className="card-link about-link" href="/ueber-uns">{content.button ?? "Mehr über uns"}</Link>
       </motion.div>
     </motion.section>
   );

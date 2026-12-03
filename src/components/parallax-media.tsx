@@ -1,5 +1,6 @@
 "use client";
 
+import type { Photo } from "@/sanity/content/types";
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap } from "gsap";
@@ -10,12 +11,10 @@ import { useReducedMotion } from "motion/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function ParallaxMedia({
-  src,
-  alt,
+  photo,
   className,
 }: {
-  src: string;
-  alt: string;
+  photo?: Photo;
   className?: string;
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -41,15 +40,15 @@ export function ParallaxMedia({
   );
 
   return (
-    <div ref={container} className={className}>
-      <Image
+    <div ref={container} className={className} data-sanity={photo?.edit}>
+      {photo?.src && <Image
         ref={image}
-        src={src}
-        alt={alt}
+        src={photo.src}
+        alt={photo.alt ?? ""}
         fill
         sizes="(max-width: 760px) 100vw, 50vw"
         style={{ objectFit: "cover" }}
-      />
+      />}
     </div>
   );
 }

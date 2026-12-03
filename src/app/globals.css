@@ -326,3 +326,4 @@ img { display: block; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .about-page-gallery-photo { opacity: 1 !important; transform: none !important; }
 }
+.content-lines { white-space: pre-line; }

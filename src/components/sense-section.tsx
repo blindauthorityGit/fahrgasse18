@@ -1,5 +1,6 @@
 "use client";
 
+import type { HomeContent } from "@/sanity/content/types";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,14 +14,11 @@ import {
 } from "motion/react";
 import { useRef } from "react";
 
-type Sense = {
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  alt: string;
-  href: string;
-};
+const cards = [
+  { key: "seeing", href: "/sortiment/sehen-fuehlen", label: "Sehen & Fühlen" },
+  { key: "riechen", href: "/sortiment/riechen", label: "Riechen" },
+  { key: "schmecken", href: "/sortiment/schmecken", label: "Schmecken" },
+] as const;
 
 const sectionSequence: Variants = {
   hidden: {},
@@ -63,7 +61,7 @@ const parallaxRanges = [
   [-48, 48],
 ] as const;
 
-export function SenseSection({ senses }: { senses: Sense[] }) {
+export function SenseSection({ content }: { content: HomeContent["senses"] }) {
   const section = useRef<HTMLElement>(null);
   const heading = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -96,41 +94,44 @@ export function SenseSection({ senses }: { senses: Sense[] }) {
       <motion.div ref={heading} className="section-heading" variants={headingSequence}>
         <motion.div className="section-heading-title" variants={titleSequence}>
           <motion.h2 id="sense-title" variants={titleSequence}>
-            <motion.span className="sense-heading-line" variants={titleLine}>Drei Sinneswelten.</motion.span>
+            <motion.span className="sense-heading-line" variants={titleLine}>{content.title}</motion.span>
             <motion.span className="sense-heading-line" variants={titleLine}>
-              <span className="sense-heading-accent">Unendlich viele Ideen.</span>
+              <span className="sense-heading-accent">{content.accent}</span>
             </motion.span>
           </motion.h2>
         </motion.div>
         <motion.div className="section-heading-copy" variants={introReveal}>
           <motion.p variants={introReveal}>
-            Unterschiedliche Dinge, eine gemeinsame Idee: Freude am Entdecken.
-            Ein kleiner Einblick in das, was dich bei uns erwartet.
+            {content.intro}
           </motion.p>
         </motion.div>
       </motion.div>
 
       <motion.div ref={grid} className="sense-grid" variants={gridSequence}>
-        {senses.map((sense, index) => (
-          <motion.div
-            key={sense.title}
-            className="sense-card-parallax"
-            variants={{ hidden: { opacity: 1 }, visible: { opacity: 1 } }}
-            style={reduceMotion ? undefined : { y: cardParallax[index] }}
-          >
-            <motion.article className="sense-card" variants={cardSequence}>
-              <Link className={`sense-image sense-image-${index + 1}`} href={sense.href} aria-label={`${sense.title} entdecken`}>
-                <Image src={sense.image} alt={sense.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
-              </Link>
-              <div className="sense-card-copy">
-                <h3>{sense.title}</h3>
-                <p className="sense-subtitle">{sense.subtitle}</p>
-                <p className="sense-description">{sense.description}</p>
-                <Link className="card-link" href={sense.href}>Jetzt entdecken</Link>
-              </div>
-            </motion.article>
-          </motion.div>
-        ))}
+        {cards.map(({ key, href, label }, index) => {
+          const sense = content[key];
+          if (!sense) return null;
+          return (
+            <motion.div
+              key={key}
+              className="sense-card-parallax"
+              variants={{ hidden: { opacity: 1 }, visible: { opacity: 1 } }}
+              style={reduceMotion ? undefined : { y: cardParallax[index] }}
+            >
+              <motion.article className="sense-card" variants={cardSequence}>
+                <Link className={`sense-image sense-image-${index + 1}`} href={href} aria-label={`${label} entdecken`} data-sanity={sense.image?.edit}>
+                  {sense.image?.src && <Image src={sense.image.src} alt={sense.image.alt ?? ""} fill sizes="(max-width: 760px) 100vw, 33vw" />}
+                </Link>
+                <div className="sense-card-copy">
+                  <h3>{sense.title}</h3>
+                  <p className="sense-subtitle">{sense.subtitle}</p>
+                  <p className="sense-description">{sense.description}</p>
+                  <Link className="card-link" href={href}>{content.cardButton ?? "Jetzt entdecken"}</Link>
+                </div>
+              </motion.article>
+            </motion.div>
+          );
+        })}
       </motion.div>
     </motion.section>
   );

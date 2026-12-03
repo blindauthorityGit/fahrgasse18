@@ -6,10 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sanity:seed": "node --env-file-if-exists=.env.local node_modules/sanity/bin/sanity exec scripts/seed-sanity.ts --with-user-token",
+    "sanity:check": "sanity exec scripts/seed-sanity.ts -- --dry-run"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@portabletext/react": "^7.0.1",
     "@vercel/analytics": "^2.0.1",
     "gsap": "^3.15.1",
     "motion": "^14.14.0",

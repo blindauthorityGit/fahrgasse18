@@ -1,5 +1,7 @@
 "use client";
 
+import type { StoreContent } from "@/sanity/content/types";
+import { OpeningHours, StoreAddress } from "./editorial-content";
 import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
 import { useRef } from "react";
 import { ParallaxMedia } from "@/components/parallax-media";
@@ -29,7 +31,8 @@ const itemReveal: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export function VisitSection() {
+export function VisitSection({ store, links, hoursLabel }: { store: StoreContent; hoursLabel: string; links: { phone: string; email: string } }) {
+  const { visit } = store;
   const section = useRef<HTMLElement>(null);
   const entered = useInView(section, { once: true, amount: 0.38, margin: "0px 0px -8% 0px" });
   const reduceMotion = useReducedMotion() ?? false;
@@ -46,38 +49,30 @@ export function VisitSection() {
     >
       <motion.div className="visit-copy" variants={copySequence}>
         <motion.h2 id="visit-title" variants={headingSequence}>
-          <motion.span className="visit-title-line" variants={itemReveal}>Komm rein.</motion.span>
-          <motion.span className="visit-title-line" variants={itemReveal}>Schau dich um.</motion.span>
+          {visit.title?.split("\n").map((line, index) => (
+            <motion.span className="visit-title-line" key={index} variants={itemReveal}>{line}</motion.span>
+          ))}
           <motion.span className="visit-title-line" variants={itemReveal}>
-            <span className="visit-title-accent">Finde etwas<br />Schönes.</span>
+            <span className="visit-title-accent content-lines">{visit.accent}</span>
           </motion.span>
         </motion.h2>
         <motion.p className="visit-intro" variants={itemReveal}>
-          Du findest uns in der Fahrgasse 18, mitten in Dreieichenhain. Komm
-          vorbei, lass dich inspirieren und entdecke die kleinen und großen
-          Besonderheiten unseres Ladens.
+          {visit.intro}
         </motion.p>
         <motion.div className="contact-details" variants={detailSequence}>
-          <motion.address variants={itemReveal}>Fahrgasse 18<br />63303 Dreieich</motion.address>
+          <motion.address variants={itemReveal}><StoreAddress {...store} /></motion.address>
           <motion.div variants={itemReveal}>
-            <a href="tel:+4961039883740">06103 – 988 37 40</a><br />
-            <a href="mailto:info@fahrgasse18.de">info@fahrgasse18.de</a>
+            <a href={links.phone}>{store.phone}</a><br />
+            <a href={links.email}>{store.email}</a>
           </motion.div>
         </motion.div>
         <motion.div className="opening-hours" variants={itemReveal}>
-          <strong>Öffnungszeiten:</strong>
-          <dl>
-            <div><dt>Donnerstag–Freitag:</dt><dd>10–13 / 15–18 Uhr</dd></div>
-            <div><dt>Samstag:</dt><dd>10–16 Uhr</dd></div>
-          </dl>
+          <strong>{hoursLabel}</strong>
+          <OpeningHours rows={store.openingHours} />
         </motion.div>
       </motion.div>
       <motion.div className="visit-photo-motion" variants={itemReveal}>
-        <ParallaxMedia
-          className="visit-photo"
-          src="/images/contact-shop.jpg"
-          alt="Eingang und Schaufenster der FAHRGASSE 18"
-        />
+        <ParallaxMedia className="visit-photo" photo={visit.image} />
       </motion.div>
     </motion.section>
   );
