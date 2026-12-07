@@ -95,7 +95,7 @@ export const seeingStories: ProductStory[] = [
       "GOT BAG stellt Taschen, Rucksäcke und Koffer aus recycelten Materialien her. So werden zum Beispiel für Rucksäcke aus dem Meer gefischte PET-Flaschen verwendet. Das Basismaterial für einige Taschen sind recycelte Fischernetze, und für die Koffer und Sonnenbrillen werden ausrangierte Wasserbehälter zu stylischen Produkten verarbeitet.",
       "Als autorisierter Partner haben wir immer eine Auswahl der neuesten Produkte für euch im Sortiment.",
     ],
-    image: { src: "/images/sortiment-gotbag.jpg", alt: "Rucksack von Got Bag als Begleiter im Alltag" },
+    image: { src: "/images/gotbag-logo-claim.png", alt: "GOT BAG – Carry together" },
   },
 ];
 
